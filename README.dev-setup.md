@@ -53,6 +53,18 @@ pnpm test
 pnpm build
 ```
 
+## Publicación en GitHub Pages (CD)
+
+El deployment se ejecuta automáticamente al hacer push a `master`.
+
+- Workflow: `.github/workflows/cd-pages.yml`
+- URL publicada: https://<user>.github.io/DevXoje
+
+Notas:
+
+- El sitio usa `base: "/DevXoje/"` en `astro.config.mjs` para que los assets resuelvan en GitHub Pages.
+- No se requiere CNAME (repo pages).
+
 ## Husky + lint-staged
 
 ```bash
