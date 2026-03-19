@@ -11,6 +11,10 @@ services:
       - sonar_data:/opt/sonarqube/data
       - sonar_extensions:/opt/sonarqube/extensions
 
+networks:
+  default:
+    name: landing_dev
+
 volumes:
   sonar_data:
   sonar_extensions:

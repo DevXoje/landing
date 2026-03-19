@@ -33,3 +33,10 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Sonar (optional)
+        if: ${{ env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != '' }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: pnpm sonar -- -Dsonar.login=$SONAR_TOKEN -Dsonar.host.url=$SONAR_HOST_URL

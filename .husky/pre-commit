@@ -1,6 +1,6 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-pnpm lint
-pnpm format
-pnpm lint-staged
+docker compose -f docker-compose.dev.yml run --rm web pnpm lint
+docker compose -f docker-compose.dev.yml run --rm web pnpm format
+docker compose -f docker-compose.dev.yml run --rm web pnpm lint-staged

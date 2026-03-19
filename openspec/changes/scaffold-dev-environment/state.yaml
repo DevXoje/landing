@@ -6,5 +6,5 @@ artifacts:
   specs: null
   design: null
   tasks: null
-  apply_progress: null
+  apply_progress: openspec/changes/scaffold-dev-environment/apply-progress.md
   verify_report: null
