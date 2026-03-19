@@ -7,15 +7,34 @@ module.exports = {
   },
   extends: [
     "airbnb-base",
+    "plugin:import/recommended",
     "plugin:vue/vue3-recommended",
+    "plugin:astro/recommended",
     "plugin:prettier/recommended",
   ],
+  parser: "@typescript-eslint/parser",
   parserOptions: {
     ecmaVersion: "latest",
     sourceType: "module",
   },
+  settings: {
+    "import/resolver": {
+      node: {
+        extensions: [".js", ".cjs", ".mjs", ".ts", ".vue", ".astro"],
+      },
+      vite: {
+        extensions: [".js", ".cjs", ".mjs", ".ts", ".vue", ".astro"],
+      },
+    },
+  },
   rules: {
     "prettier/prettier": "error",
+    "import/no-unresolved": [
+      "error",
+      {
+        ignore: ["^astro:", "^virtual:", "^~astro/"],
+      },
+    ],
   },
   overrides: [
     {

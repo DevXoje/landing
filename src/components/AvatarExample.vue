@@ -1,7 +1,14 @@
 <template>
   <section class="avatar-example">
-    <div ref="avatar" class="avatar" role="img" aria-label="Avatar demo"></div>
-    <p class="caption">Avatar placeholder (GSAP/ScrollTrigger sample)</p>
+    <div
+      ref="avatar"
+      class="avatar"
+      role="img"
+      aria-label="Avatar demo"
+    />
+    <p class="caption">
+      Avatar placeholder (GSAP/ScrollTrigger sample)
+    </p>
   </section>
 </template>
 
