@@ -1,0 +1,38 @@
+{
+  "name": "landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "lint": "eslint . --ext .js,.cjs,.mjs,.ts,.vue,.astro",
+    "format": "prettier --check .",
+    "test": "echo \"No tests specified\"",
+    "build": "astro build",
+    "sonar": "sonar-scanner",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.0.0",
+    "@astrojs/vue": "^4.0.0",
+    "astro": "^5.0.0",
+    "gsap": "^3.12.5",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^7.18.0",
+    "astro-eslint-parser": "^0.16.3",
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-astro": "^0.32.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "eslint-plugin-vue": "^9.24.0",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "prettier": "^3.2.5",
+    "sonar-scanner": "^3.1.0",
+    "typescript": "^5.5.0"
+  }
+}

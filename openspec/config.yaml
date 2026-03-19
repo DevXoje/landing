@@ -1,0 +1,39 @@
+# openspec/config.yaml
+schema: spec-driven
+
+context: |
+  Project: Portfolio Timeline — interactive narrative scroll experience
+  Stack: Astro (SSG) + Vue 3 (islands), GSAP + ScrollTrigger, Rive/PixiJS/SVG (avatar)
+  Package manager: pnpm
+  Content: JSON/Markdown local (Fase 1)
+  Persistence: hybrid (Engram + openspec/)
+  Linting: ESLint (strict) + Prettier
+  Git hooks: Husky + lint-staged
+  Docker: Dockerized app
+  CI: local with nektos/act + GitHub Actions
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Identify affected modules (timeline, avatar, scroll, ui)
+  specs:
+    - Use Given/When/Then format for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+    - Each timeline segment MUST have a stable ID
+  design:
+    - Include sequence diagrams for scroll-to-state flows
+    - Document architecture decisions with rationale
+    - Respect GSAP trigger budget (max 15 desktop / 8 mobile)
+  tasks:
+    - Group tasks by phase (infrastructure, implementation, testing)
+    - Use hierarchical numbering (1.1, 1.2, etc.)
+    - Keep tasks small enough to complete in one session
+  apply:
+    - Follow existing code patterns and conventions
+    - Animate only transform/opacity; avoid layout-forcing properties
+    - Always respect prefers-reduced-motion
+  verify:
+    - Run pnpm test; compare against every spec scenario
+    - Verify scroll fluidity, avatar sync, and a11y basics
+  archive:
+    - Warn before merging destructive deltas (large removals)

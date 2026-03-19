@@ -1,0 +1,10 @@
+change: scaffold-dev-environment
+phase: apply
+updated_at: 2026-03-19
+artifacts:
+  proposal: null
+  specs: null
+  design: null
+  tasks: null
+  apply_progress: null
+  verify_report: null
