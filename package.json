@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "lint": "eslint . --ext .js,.cjs,.mjs,.ts,.vue,.astro",
+    "lint": "eslint . --config eslint.config.cjs --fix",
     "format": "prettier --check .",
     "test": "echo \"No tests specified\"",
     "build": "astro build",
@@ -13,26 +13,32 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
-    "@astrojs/vue": "^4.0.0",
-    "astro": "^5.0.0",
-    "gsap": "^3.12.5",
-    "vue": "^3.4.0"
+    "@astrojs/node": "10.0.2",
+    "@astrojs/vue": "6.0.1",
+    "astro": "6.0.6",
+    "gsap": "3.14.2",
+    "vue": "3.5.30"
   },
   "devDependencies": {
-    "@typescript-eslint/parser": "^7.18.0",
-    "astro-eslint-parser": "^0.16.3",
-    "eslint": "^8.57.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-astro": "^0.32.0",
-    "eslint-plugin-prettier": "^5.2.1",
-    "eslint-plugin-vue": "^9.24.0",
-    "husky": "^9.0.11",
-    "lint-staged": "^15.2.2",
-    "prettier": "^3.2.5",
-    "sonar-scanner": "^3.1.0",
-    "typescript": "^5.5.0"
+    "@eslint/js": "10.0.1",
+    "@testing-library/vue": "8.1.0",
+    "typescript-eslint": "8.57.1",
+    "@vitejs/plugin-vue": "6.0.5",
+    "@vitest/ui": "4.1.0",
+    "astro-eslint-parser": "1.3.0",
+    "eslint": "10.0.3",
+    "eslint-config-airbnb-base": "15.0.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-astro": "1.6.0",
+    "eslint-plugin-prettier": "5.5.5",
+    "eslint-plugin-vue": "10.8.0",
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
+    "prettier": "3.8.1",
+    "sonar-scanner": "3.1.0",
+    "typescript": "5.9.3",
+    "vue-eslint-parser": "10.1.1",
+    "vitest": "4.1.0"
   }
 }
