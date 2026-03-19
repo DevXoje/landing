@@ -3,6 +3,7 @@ import vue from "@astrojs/vue";
 
 export default defineConfig({
   integrations: [vue()],
+  site: "https://DevXoje.github.io/DevXoje/",
   base: "/DevXoje/",
   output: "static",
 });
