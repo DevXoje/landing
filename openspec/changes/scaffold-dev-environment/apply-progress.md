@@ -1,18 +1,28 @@
-# Apply Progress — Scaffold Dev Environment
+# Apply Progress: Scaffold Dev Environment
 
-## Implemented
+**What**: Set up a fully containerized development environment for an Astro+Vue project with strict quality gates, CI/CD, and GitHub Pages deployment.
 
-- Added Docker dev compose for containerized pnpm workflow.
-- Updated Husky hooks to run containerized lint/format/lint-staged.
-- Expanded README.dev-setup with container-first workflow, act/Sonar usage, and macOS volume tips.
-- Ensured Sonar compose shares dev network.
-- CI workflow includes optional Sonar step (requires secrets).
-- Pinned all dependencies/devDependencies to latest stable versions and added Vitest/testing libs.
-- Added vitest.config.ts configured for Vue 3, jsdom, and lcov coverage output.
-- Updated ESLint config to include astro/import recommendations and import resolver settings.
+**Why**: To provide a reproducible, consistent setup for contributors and ensure quality via automated gates.
 
-## Notes
+**Where**: 
+- `package.json`, `pnpm-lock.yaml`
+- `Dockerfile`, `docker-compose.dev.yml`, `docker-compose.sonar.yml`
+- `eslint.config.cjs`, `.prettierrc`, `.lintstagedrc`, `.husky/pre-commit`
+- `.github/workflows/ci.yml`, `.github/workflows/cd-pages.yml`
+- `astro.config.mjs`, `vitest.config.ts`, `tsconfig.json`
+- `README.dev-setup.md`
+- `src/pages/index.astro`, `src/components/`, `src/placeholder.test.ts`
 
-- `pnpm install` may still need to run inside the dev container to regenerate pnpm-lock.yaml.
-- Docker availability in this environment not yet confirmed.
-- `pnpm run lint --fix` failed with ESLint v10 expecting eslint.config.* (flat config); .eslintrc.cjs no longer picked up.
+**Learned**: 
+- Containerizing the dev tooling ensures parity across machines and CI.
+- Pinning Node version and dependencies avoids drift.
+- Using the official `withastro/action` simplifies GitHub Pages deployment.
+- ESLint v10 flat config requires `eslint.config.cjs`; the legacy `.eslintrc.cjs` is kept as a no-op to avoid editor warnings.
+- Husky hooks must call containerized commands to maintain consistency.
+- The `base` and `site` in `astro.config.mjs` are required for correct asset paths on GitHub Pages.
+- All dependencies are pinned to exact versions; pnpm-lock.yaml is generated inside the container.
+- The workflow successfully builds, lints, tests, and deploys to GitHub Pages.
+
+**Next Steps**: 
+- Archive this change (`sdd-archive`) to move delta specs to main specs.
+- Proceed with implementing the first feature (e.g., timeline-segment-behavior) under a new SDD change.
